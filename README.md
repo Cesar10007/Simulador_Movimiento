@@ -27,6 +27,12 @@ npm test          # 32 pruebas (física, gráficas e interfaz)
 El servidor de desarrollo se publica en `0.0.0.0`, por lo que funciona detrás del proxy de
 previsualización.
 
+### Publicación en GitHub Pages
+
+En **Settings → Pages**, selecciona **GitHub Actions** como origen de publicación. Después de
+integrar los cambios en `main`, el workflow `.github/workflows/deploy.yml` compila y publica la
+aplicación automáticamente en cada actualización de esa rama.
+
 ---
 
 ## 2. Cumplimiento de los requisitos
