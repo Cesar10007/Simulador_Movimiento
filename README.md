@@ -21,7 +21,7 @@ npm install
 npm run dev       # servidor de desarrollo en http://localhost:5173
 npm run build     # verificación de tipos + build de producción
 npm run preview   # sirve la build generada
-npm test          # 31 pruebas (física, gráficas e interfaz)
+npm test          # 32 pruebas (física, gráficas e interfaz)
 ```
 
 El servidor de desarrollo se publica en `0.0.0.0`, por lo que funciona detrás del proxy de
@@ -41,7 +41,8 @@ previsualización.
 
 ### Funciones adicionales
 
-- **Casos de estudio**: caída libre, lanzamiento vertical, cohete, gravedad lunar, suspensión y frenado.
+- **Selector de gravedad por cuerpo celeste**: Plutón, Luna, Mercurio, Marte, Urano, Venus, Tierra, Saturno, Neptuno y Júpiter, con su valor de g y un color de referencia.
+- **Casos de estudio**: caída libre, lanzamiento vertical, cohete, Luna, Marte, Júpiter, suspensión y frenado.
 - **Comparación visual**: curvas del escenario actual (línea continua) y de los guardados (discontinua).
 - **Control del tiempo**: reproducir, pausar, reiniciar, arrastrar la línea de tiempo, velocidades 0,5× / 1× / 2× y repetición.
 - **Exportación CSV** de la trayectoria y de la tabla comparativa.
@@ -202,8 +203,8 @@ npm test
   saneamiento de variables, evaluación temporal y derivación de fuerzas.
 - **7 pruebas de soporte visual**: render de la escena en todos los casos y tamaños, escalas y
   marcas de los ejes.
-- **6 pruebas de interfaz** con jsdom: render, presets, guardado/comparación de escenarios, control
-  de reproducción, navegación entre paneles y dibujo con dimensiones reales.
+- **7 pruebas de interfaz** con jsdom: render, presets, selector de gravedad, guardado/comparación de
+  escenarios, control de reproducción, navegación entre paneles y dibujo con dimensiones reales.
 
 ---
 

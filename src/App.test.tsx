@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
 class ResizeObserverMock {
@@ -73,6 +73,18 @@ describe('interfaz del simulador', () => {
     const height = screen.getByLabelText('Altura inicial') as HTMLInputElement;
     expect(force.value).toBe('30');
     expect(height.value).toBe('0');
+  });
+
+  it('cambia la gravedad con los atajos de cuerpos celestes', () => {
+    render(<App />);
+    const picker = screen.getByRole('group', { name: /Elegir la gravedad/ });
+    const mars = within(picker).getByRole('button', { name: /Marte/ });
+
+    fireEvent.click(mars);
+
+    const gravity = screen.getByRole('textbox', { name: 'Gravedad' }) as HTMLInputElement;
+    expect(gravity.value).toBe('3,71');
+    expect(mars.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('permite fijar escenarios y compararlos', () => {

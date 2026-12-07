@@ -6,6 +6,7 @@ import {
   PRESETS,
 } from '../../domain/physics/parameters';
 import type { MotionParams, ParamKey } from '../../domain/physics/types';
+import { GravityPicker } from '../components/GravityPicker';
 import { IconPlus, IconRestart, IconSparkles } from '../components/Icons';
 import { SliderField } from '../components/SliderField';
 
@@ -86,6 +87,13 @@ export const ControlPanel = memo(function ControlPanel({
                     onChange={(value) => onParamChange(spec.key, value)}
                   />
                 ))}
+
+                {group.id === 'dynamics' ? (
+                  <GravityPicker
+                    value={params.gravity}
+                    onChange={(gravity) => onParamChange('gravity', gravity)}
+                  />
+                ) : null}
               </div>
             </section>
           );

@@ -424,6 +424,96 @@
   pointer-events: none;
 }
 
+/* Gravedades de referencia */
+
+.gravity-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.gravity-picker__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.gravity-picker__hint {
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--dim);
+}
+
+.gravity-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.planet-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 170, 210, 0.1);
+  background: rgba(148, 170, 210, 0.04);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.planet-chip:hover {
+  border-color: rgba(94, 230, 192, 0.28);
+  background: rgba(94, 230, 192, 0.05);
+  color: var(--text-soft);
+}
+
+.planet-chip.is-active {
+  border-color: rgba(94, 230, 192, 0.42);
+  background: rgba(94, 230, 192, 0.1);
+  color: var(--accent-strong);
+}
+
+.planet-chip__dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--planet-color, var(--accent));
+  box-shadow: 0 0 7px var(--planet-color, var(--accent));
+}
+
+.planet-chip__name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.planet-chip__value {
+  font-size: 9px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.planet-chip.is-active .planet-chip__value {
+  color: var(--accent);
+}
+
 /* Deslizadores */
 
 .slider {

@@ -132,6 +132,27 @@ export const SCENARIO_COLORS = ['#ffb457', '#b388ff', '#6aa7ff', '#ff8fa3'] as c
 
 export const CURRENT_SCENARIO_COLOR = '#5ee6c0';
 
+/** Gravedades de referencia de distintos cuerpos del sistema solar. */
+export interface GravityPreset {
+  id: string;
+  name: string;
+  gravity: number;
+  color: string;
+}
+
+export const GRAVITY_PRESETS: readonly GravityPreset[] = [
+  { id: 'pluto', name: 'Plutón', gravity: 0.62, color: '#b9a99a' },
+  { id: 'moon', name: 'Luna', gravity: 1.62, color: '#cfd6e4' },
+  { id: 'mercury', name: 'Mercurio', gravity: 3.7, color: '#a9a29c' },
+  { id: 'mars', name: 'Marte', gravity: 3.71, color: '#e2795b' },
+  { id: 'uranus', name: 'Urano', gravity: 8.69, color: '#7fd8e8' },
+  { id: 'venus', name: 'Venus', gravity: 8.87, color: '#e6c77a' },
+  { id: 'earth', name: 'Tierra', gravity: 9.81, color: '#5b9bd5' },
+  { id: 'saturn', name: 'Saturno', gravity: 10.44, color: '#e3c98f' },
+  { id: 'neptune', name: 'Neptuno', gravity: 11.15, color: '#5f8bff' },
+  { id: 'jupiter', name: 'Júpiter', gravity: 24.79, color: '#d9a06b' },
+];
+
 export interface Preset {
   id: string;
   name: string;
@@ -188,7 +209,7 @@ export const PRESETS: readonly Preset[] = [
   },
   {
     id: 'moon',
-    name: 'Gravedad lunar',
+    name: 'Luna',
     description: 'Caída desde 45 m con g = 1,62 m/s² y rebote.',
     params: {
       mass: 2,
@@ -199,6 +220,36 @@ export const PRESETS: readonly Preset[] = [
       duration: 8,
       initialHeight: 45,
       restitution: 0.4,
+    },
+  },
+  {
+    id: 'mars',
+    name: 'Marte',
+    description: 'Caída desde 30 m con g = 3,71 m/s² y un pequeño rebote.',
+    params: {
+      mass: 1.5,
+      initialVelocity: 0,
+      acceleration: 0,
+      appliedForce: 0,
+      gravity: 3.71,
+      duration: 4.5,
+      initialHeight: 30,
+      restitution: 0.3,
+    },
+  },
+  {
+    id: 'jupiter',
+    name: 'Júpiter',
+    description: 'Caída desde 60 m con g = 24,79 m/s², la gravedad más intensa.',
+    params: {
+      mass: 2,
+      initialVelocity: 0,
+      acceleration: 0,
+      appliedForce: 0,
+      gravity: 24.79,
+      duration: 3,
+      initialHeight: 60,
+      restitution: 0,
     },
   },
   {
